@@ -1,13 +1,32 @@
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>CO Totals Calculator</title>
+
   <style>
-    * { box-sizing: border-box; margin: 0; padding: 0; }
-    body { font-family: Arial, sans-serif; background: #f9f9f9; padding: 16px; }
-    h1 { font-size: 20px; font-weight: 600; color: #333; text-align: center; margin-bottom: 16px; }
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: Arial, sans-serif;
+      background: #f9f9f9;
+      padding: 16px;
+    }
+
+    h1 {
+      font-size: 20px;
+      font-weight: 600;
+      color: #333;
+      text-align: center;
+      margin-bottom: 16px;
+    }
+
     .card {
       background: #fff;
       border: 1px solid #ccc;
@@ -16,7 +35,14 @@
       margin-bottom: 16px;
       box-shadow: 0 2px 6px rgba(0,0,0,0.08);
     }
-    label { display: block; font-size: 14px; color: #555; margin-bottom: 4px; }
+
+    label {
+      display: block;
+      font-size: 14px;
+      color: #555;
+      margin-bottom: 4px;
+    }
+
     select {
       width: 100%;
       padding: 10px;
@@ -26,12 +52,19 @@
       margin-bottom: 14px;
       background: #fff;
     }
+
     .q-grid {
       display: grid;
       grid-template-columns: repeat(2, 1fr);
       gap: 10px;
     }
-    .q-item label { font-size: 13px; color: #666; margin-bottom: 2px; }
+
+    .q-item label {
+      font-size: 13px;
+      color: #666;
+      margin-bottom: 2px;
+    }
+
     .q-item input {
       width: 100%;
       padding: 10px;
@@ -40,8 +73,31 @@
       border-radius: 6px;
       background: #fafafa;
     }
-    .q-item input:focus { outline: none; border-color: #2196f3; }
-    .btn-row { display: flex; gap: 10px; margin-top: 14px; }
+
+    .q-item input:focus {
+      outline: none;
+      border-color: #2196f3;
+    }
+
+    /* Q12 and Q13 warning */
+    .warning-message {
+      display: none;
+      background: #fff3cd;
+      color: #856404;
+      border: 1px solid #ffeeba;
+      padding: 10px;
+      border-radius: 6px;
+      font-size: 13px;
+      margin-top: 12px;
+      line-height: 1.5;
+    }
+
+    .btn-row {
+      display: flex;
+      gap: 10px;
+      margin-top: 14px;
+    }
+
     .btn-row button {
       flex: 1;
       padding: 12px;
@@ -51,15 +107,31 @@
       background: #fff;
       cursor: pointer;
     }
-    .btn-row button:active { transform: scale(0.98); }
+
+    .btn-row button:active {
+      transform: scale(0.98);
+    }
+
     .btn-copy {
       background: #e3f2fd !important;
       color: #1565c0 !important;
       border-color: #90caf9 !important;
     }
-    .inputs-hidden { display: none; }
-    .results-section { display: none; }
-    .results-grid { display: flex; flex-direction: column; gap: 8px; }
+
+    .inputs-hidden {
+      display: none;
+    }
+
+    .results-section {
+      display: none;
+    }
+
+    .results-grid {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
     .result-pill {
       display: flex;
       justify-content: space-between;
@@ -69,13 +141,20 @@
       font-size: 16px;
       font-weight: 600;
     }
-    .label-text { font-size: 13px; font-weight: 400; opacity: 0.85; }
+
+    .label-text {
+      font-size: 13px;
+      font-weight: 400;
+      opacity: 0.85;
+    }
+
     .r-c01 { background: #E3F2FD; color: #0D47A1; }
     .r-c02 { background: #E8F5E9; color: #1B5E20; }
     .r-c03 { background: #FFF3E0; color: #E65100; }
     .r-c04 { background: #EDE7F6; color: #4527A0; }
     .r-c05 { background: #E0F2F1; color: #004D40; }
     .r-total { background: #FFEBEE; color: #B71C1C; }
+
     .copy-toast {
       display: none;
       text-align: center;
@@ -84,19 +163,34 @@
       padding: 8px;
       margin-top: 8px;
     }
+
     .copyright {
       text-align: center;
       margin-top: 12px;
       font-size: 12px;
       color: #888;
     }
+
+    @media (max-width: 400px) {
+      body {
+        padding: 10px;
+      }
+
+      .card {
+        padding: 12px;
+      }
+    }
   </style>
 </head>
+
 <body>
+
   <h1>CO Totals Calculator</h1>
 
   <div class="card">
+
     <label for="subject">Select subject</label>
+
     <select id="subject" onchange="toggleInputs(); updateTotals();">
       <option value="">— Select subject —</option>
       <option value="dl">Deep Learning</option>
@@ -108,109 +202,344 @@
     </select>
 
     <div class="inputs-hidden" id="inputs-section">
+
       <div class="q-grid">
-        <div class="q-item"><label>Q1</label><input type="number" id="q1" step="any" inputmode="decimal" oninput="updateTotals()"></div>
-        <div class="q-item"><label>Q2</label><input type="number" id="q2" step="any" inputmode="decimal" oninput="updateTotals()"></div>
-        <div class="q-item"><label>Q3</label><input type="number" id="q3" step="any" inputmode="decimal" oninput="updateTotals()"></div>
-        <div class="q-item"><label>Q4</label><input type="number" id="q4" step="any" inputmode="decimal" oninput="updateTotals()"></div>
-        <div class="q-item"><label>Q5</label><input type="number" id="q5" step="any" inputmode="decimal" oninput="updateTotals()"></div>
-        <div class="q-item"><label>Q6</label><input type="number" id="q6" step="any" inputmode="decimal" oninput="updateTotals()"></div>
-        <div class="q-item"><label>Q7</label><input type="number" id="q7" step="any" inputmode="decimal" oninput="updateTotals()"></div>
-        <div class="q-item"><label>Q8</label><input type="number" id="q8" step="any" inputmode="decimal" oninput="updateTotals()"></div>
-        <div class="q-item"><label>Q9</label><input type="number" id="q9" step="any" inputmode="decimal" oninput="updateTotals()"></div>
-        <div class="q-item"><label>Q10</label><input type="number" id="q10" step="any" inputmode="decimal" oninput="updateTotals()"></div>
-        <div class="q-item"><label>Q11</label><input type="number" id="q11" step="any" inputmode="decimal" oninput="updateTotals()"></div>
-        <div class="q-item"><label>Q12</label><input type="number" id="q12" step="any" inputmode="decimal" oninput="updateTotals()"></div>
-        <div class="q-item"><label>Q13</label><input type="number" id="q13" step="any" inputmode="decimal" oninput="updateTotals()"></div>
+
+        <div class="q-item">
+          <label>Q1</label>
+          <input type="number" id="q1" step="any" inputmode="decimal" oninput="updateTotals()">
+        </div>
+
+        <div class="q-item">
+          <label>Q2</label>
+          <input type="number" id="q2" step="any" inputmode="decimal" oninput="updateTotals()">
+        </div>
+
+        <div class="q-item">
+          <label>Q3</label>
+          <input type="number" id="q3" step="any" inputmode="decimal" oninput="updateTotals()">
+        </div>
+
+        <div class="q-item">
+          <label>Q4</label>
+          <input type="number" id="q4" step="any" inputmode="decimal" oninput="updateTotals()">
+        </div>
+
+        <div class="q-item">
+          <label>Q5</label>
+          <input type="number" id="q5" step="any" inputmode="decimal" oninput="updateTotals()">
+        </div>
+
+        <div class="q-item">
+          <label>Q6</label>
+          <input type="number" id="q6" step="any" inputmode="decimal" oninput="updateTotals()">
+        </div>
+
+        <div class="q-item">
+          <label>Q7</label>
+          <input type="number" id="q7" step="any" inputmode="decimal" oninput="updateTotals()">
+        </div>
+
+        <div class="q-item">
+          <label>Q8</label>
+          <input type="number" id="q8" step="any" inputmode="decimal" oninput="updateTotals()">
+        </div>
+
+        <div class="q-item">
+          <label>Q9</label>
+          <input type="number" id="q9" step="any" inputmode="decimal" oninput="updateTotals()">
+        </div>
+
+        <div class="q-item">
+          <label>Q10</label>
+          <input type="number" id="q10" step="any" inputmode="decimal" oninput="updateTotals()">
+        </div>
+
+        <div class="q-item">
+          <label>Q11</label>
+          <input type="number" id="q11" step="any" inputmode="decimal" oninput="updateTotals()">
+        </div>
+
+        <div class="q-item">
+          <label>Q12</label>
+          <input type="number" id="q12" step="any" inputmode="decimal" oninput="handleQ12Q13('q12')">
+        </div>
+
+        <div class="q-item">
+          <label>Q13</label>
+          <input type="number" id="q13" step="any" inputmode="decimal" oninput="handleQ12Q13('q13')">
+        </div>
+
       </div>
+
+      <!-- Q12 / Q13 warning -->
+      <div id="q-warning" class="warning-message" role="alert">
+        ⚠ Warning: You can enter a value in either Q12 or Q13, not both.
+        Please clear the existing value before entering the other field.
+      </div>
+
       <div class="btn-row">
         <button onclick="resetForm()">↺ Reset</button>
         <button class="btn-copy" onclick="copyResults()">⎘ Copy results</button>
       </div>
+
     </div>
   </div>
 
+  <!-- Results -->
   <div class="results-section card" id="results-section">
+
     <div class="results-grid">
-      <div class="result-pill r-c01" id="pill-c01"><span class="label-text">C01</span><span id="c01">0</span></div>
-      <div class="result-pill r-c02" id="pill-c02"><span class="label-text">C02</span><span id="c02">0</span></div>
-      <div class="result-pill r-c03" id="pill-c03"><span class="label-text">C03</span><span id="c03">0</span></div>
-      <div class="result-pill r-c04" id="pill-c04"><span class="label-text">C04</span><span id="c04">0</span></div>
-      <div class="result-pill r-c05" id="pill-c05"><span class="label-text">C05</span><span id="c05">0</span></div>
-      <div class="result-pill r-total"><span class="label-text">Total</span><span id="total">0</span></div>
+
+      <div class="result-pill r-c01" id="pill-c01">
+        <span class="label-text">C01</span>
+        <span id="c01">0</span>
+      </div>
+
+      <div class="result-pill r-c02" id="pill-c02">
+        <span class="label-text">C02</span>
+        <span id="c02">0</span>
+      </div>
+
+      <div class="result-pill r-c03" id="pill-c03">
+        <span class="label-text">C03</span>
+        <span id="c03">0</span>
+      </div>
+
+      <div class="result-pill r-c04" id="pill-c04">
+        <span class="label-text">C04</span>
+        <span id="c04">0</span>
+      </div>
+
+      <div class="result-pill r-c05" id="pill-c05">
+        <span class="label-text">C05</span>
+        <span id="c05">0</span>
+      </div>
+
+      <div class="result-pill r-total">
+        <span class="label-text">Total</span>
+        <span id="total">0</span>
+      </div>
+
     </div>
-    <div class="copy-toast" id="copy-toast">Copied to clipboard ✓</div>
+
+    <div class="copy-toast" id="copy-toast">
+      Copied to clipboard ✓
+    </div>
+
   </div>
 
   <p class="copyright">© Dr. Maajid Bashir UIC CU 2024</p>
 
   <script>
-    function v(id) { return parseFloat(document.getElementById(id).value) || 0; }
 
-    function updateTotals() {
-      let q1=v('q1'),q2=v('q2'),q3=v('q3'),q4=v('q4'),q5=v('q5'),q6=v('q6'),
-          q7=v('q7'),q8=v('q8'),q9=v('q9'),q10=v('q10'),q11=v('q11'),q12=v('q12'),q13=v('q13');
-      let subject = document.getElementById('subject').value;
-      let rs = document.getElementById('results-section');
-      if (!subject) { rs.style.display = 'none'; return; }
-      rs.style.display = 'block';
+    // Convert input value to number
+    function v(id) {
+      return parseFloat(document.getElementById(id).value) || 0;
+    }
 
-      let c01=0, c02=0, c03=0, c04=0, c05=0;
-      let show = [false, false, false, false, false];
+    // Validate Q12 and Q13
+    function handleQ12Q13(changedField) {
 
-      if (subject === 'dl') {
-        c01=q1+q2+q3; c02=q4+q5; c03=q6+q8+q7; c04=q9+q10;c05=q11+q12+q13
-        show = [true, true, true, true, true];
-      } else if (subject === 'PR') {
-        c01=q2; c02=q1+q6+q10+q11; c03=q3+q4+q5+q7+q9+q12+q13;c04=q8;
-        show = [true, true, true, true, false];
-      } else if (subject === 'NLP') {
-        c01=q1+q3+q6; c02=q4+q7+q8+q9+q12+q13; c03=q11; c04=q5+q10; c05=q2;
-        show = [true, true, true, true, true];
-      } else if (subject === 'AI') {
-        c01=q2+q6+q10; c02=q1+q5+q11+q12+q13+q3; c03=q4+q8+q9; c04=q7;
-        show = [true, true, true, true, false];
-      } else if (subject === 'CA') {
-        c01=q1+q2+q3+q4; c02=q5+q6+q8+q9; c03=q7+q13+q12+q10+q11;
-        show = [true, true, true, false, false];
-      } else if (subject === 'pLP') {
-         c02=q1+q6; c03=q7+q10+q11; c04=q2+q3+q4+q5+q8+q9; c05=q12+q13;
-        show = [false,true, true, true, true];
+      const q12 = document.getElementById('q12');
+      const q13 = document.getElementById('q13');
+      const warning = document.getElementById('q-warning');
+
+      if (changedField === 'q12' && q12.value !== '') {
+
+        if (q13.value !== '') {
+          q12.value = '';
+          warning.style.display = 'block';
+          return;
+        }
+
       }
 
-      let vals = [c01, c02, c03, c04, c05];
-      ['c01','c02','c03','c04','c05'].forEach((id, i) => {
-        document.getElementById(id).textContent = vals[i];
-        document.getElementById('pill-' + id).style.display = show[i] ? 'flex' : 'none';
-      });
-      document.getElementById('total').textContent = c01+c02+c03+c04+c05;
-    }
+      if (changedField === 'q13' && q13.value !== '') {
 
-    function toggleInputs() {
-      let subject = document.getElementById('subject').value;
-      document.getElementById('inputs-section').style.display = subject ? 'block' : 'none';
-      if (!subject) document.getElementById('results-section').style.display = 'none';
-    }
+        if (q12.value !== '') {
+          q13.value = '';
+          warning.style.display = 'block';
+          return;
+        }
 
-    function resetForm() {
-      document.querySelectorAll('#inputs-section input[type="number"]').forEach(i => i.value = '');
-      document.getElementById('results-section').style.display = 'none';
+      }
+
+      warning.style.display = 'none';
+
       updateTotals();
     }
 
-    function copyResults() {
+    // Calculate CO totals
+    function updateTotals() {
+
+      let q1 = v('q1');
+      let q2 = v('q2');
+      let q3 = v('q3');
+      let q4 = v('q4');
+      let q5 = v('q5');
+      let q6 = v('q6');
+      let q7 = v('q7');
+      let q8 = v('q8');
+      let q9 = v('q9');
+      let q10 = v('q10');
+      let q11 = v('q11');
+      let q12 = v('q12');
+      let q13 = v('q13');
+
+      let subject = document.getElementById('subject').value;
+
+      let rs = document.getElementById('results-section');
+
+      if (!subject) {
+        rs.style.display = 'none';
+        return;
+      }
+
+      rs.style.display = 'block';
+
+      let c01 = 0;
+      let c02 = 0;
+      let c03 = 0;
+      let c04 = 0;
+      let c05 = 0;
+
+      let show = [false, false, false, false, false];
+
+      if (subject === 'dl') {
+
+        c01 = q1 + q2 + q3;
+        c02 = q4 + q5;
+        c03 = q6 + q8 + q7;
+        c04 = q9 + q10;
+        c05 = q11 + q12 + q13;
+
+        show = [true, true, true, true, true];
+
+      } else if (subject === 'PR') {
+
+        c01 = q2;
+        c02 = q1 + q6 + q10 + q11;
+        c03 = q3 + q4 + q5 + q7 + q9 + q12 + q13;
+        c04 = q8;
+
+        show = [true, true, true, true, false];
+
+      } else if (subject === 'NLP') {
+
+        c01 = q1 + q3 + q6;
+        c02 = q4 + q7 + q8 + q9 + q12 + q13;
+        c03 = q11;
+        c04 = q5 + q10;
+        c05 = q2;
+
+        show = [true, true, true, true, true];
+
+      } else if (subject === 'AI') {
+
+        c01 = q2 + q6 + q10;
+        c02 = q1 + q5 + q11 + q12 + q13 + q3;
+        c03 = q4 + q8 + q9;
+        c04 = q7;
+
+        show = [true, true, true, true, false];
+
+      } else if (subject === 'CA') {
+
+        c01 = q1 + q2 + q3 + q4;
+        c02 = q5 + q6 + q8 + q9;
+        c03 = q7 + q13 + q12 + q10 + q11;
+
+        show = [true, true, true, false, false];
+
+      } else if (subject === 'pLP') {
+
+        c02 = q1 + q6;
+        c03 = q7 + q10 + q11;
+        c04 = q2 + q3 + q4 + q5 + q8 + q9;
+        c05 = q12 + q13;
+
+        show = [false, true, true, true, true];
+
+      }
+
+      let vals = [c01, c02, c03, c04, c05];
+
+      ['c01', 'c02', 'c03', 'c04', 'c05'].forEach((id, i) => {
+
+        document.getElementById(id).textContent = vals[i];
+
+        document.getElementById('pill-' + id).style.display =
+          show[i] ? 'flex' : 'none';
+
+      });
+
+      document.getElementById('total').textContent =
+        c01 + c02 + c03 + c04 + c05;
+
+    }
+
+    // Show or hide input section
+    function toggleInputs() {
+
+      let subject = document.getElementById('subject').value;
+
+      document.getElementById('inputs-section').style.display =
+        subject ? 'block' : 'none';
+
+      if (!subject) {
+        document.getElementById('results-section').style.display = 'none';
+      }
+
+    }
+
+    // Reset all inputs
+    function resetForm() {
+
+      document.querySelectorAll('#inputs-section input[type="number"]')
+        .forEach(i => i.value = '');
+
+      document.getElementById('q-warning').style.display = 'none';
+
+      document.getElementById('copy-toast').style.display = 'none';
+
+      document.getElementById('results-section').style.display = 'none';
+
+      updateTotals();
+
+    }
+
+    // Copy results
+    async function copyResults() {
+
       let text = `C01: ${document.getElementById('c01').textContent}
 C02: ${document.getElementById('c02').textContent}
 C03: ${document.getElementById('c03').textContent}
 C04: ${document.getElementById('c04').textContent}
 C05: ${document.getElementById('c05').textContent}
 Total: ${document.getElementById('total').textContent}`;
-      navigator.clipboard.writeText(text).then(() => {
+
+      try {
+
+        await navigator.clipboard.writeText(text);
+
         let t = document.getElementById('copy-toast');
+
         t.style.display = 'block';
-        setTimeout(() => t.style.display = 'none', 2000);
-      });
+
+        setTimeout(() => {
+          t.style.display = 'none';
+        }, 2000);
+
+      } catch (error) {
+
+        alert('Unable to copy results. Please check browser permissions.');
+
+      }
+
     }
+
   </script>
+
 </body>
 </html>
