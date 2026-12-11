@@ -99,7 +99,7 @@
     <label for="subject">Select subject</label>
     <select id="subject" onchange="toggleInputs(); updateTotals();">
       <option value="">— Select subject —</option>
-      <option value="PE">Professional Ethics and Human Values</option>
+      <option value="dl">Deep Learning</option>
       <option value="PR">Computational Intelligence and Pattern Recognition</option>
       <option value="NLP">NLP</option>
       <option value="AI">Artificial Intelligence</option>
@@ -158,14 +158,14 @@
       let c01=0, c02=0, c03=0, c04=0, c05=0;
       let show = [false, false, false, false, false];
 
-      if (subject === 'PE') {
-        c01=q1+q3+q6+q9+q10; c02=q2+q7+q11; c03=q4+q8; c04=q5+q12+q13;
-        show = [true, true, true, true, false];
+      if (subject === 'dl') {
+        c01=q1+q2+q3; c02=q4+q5; c03=q6+q8+q7; c04=q9+q10;c05=q11+q12+q13
+        show = [true, true, true, true, true];
       } else if (subject === 'PR') {
         c01=q2; c02=q1+q6+q10+q11; c03=q3+q4+q5+q7+q9+q12+q13;c04=q8;
         show = [true, true, true, true, false];
       } else if (subject === 'NLP') {
-        c01=q1+q4; c02=q3+q6; c03=q5+q12+q13; c04=q7+q8+q9+q10+q2; c05=q11;
+        c01=q1+q3+q6; c02=q4+q7+q8+q9+q12+q13; c03=q11; c04=q5+q10; c05=q2;
         show = [true, true, true, true, true];
       } else if (subject === 'AI') {
         c01=q2+q6+q10; c02=q1+q5+q11+q12+q13+q3; c03=q4+q8+q9; c04=q7;
